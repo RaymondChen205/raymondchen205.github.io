@@ -7,151 +7,33 @@
 <meta name="description" content="Raymond Chen — Biomedical Engineering undergraduate and Hodson Scholar at Johns Hopkins University.">
 <title>Raymond Chen</title>
 <style>
-:root{
-  color-scheme:dark;
-  --bg:#10110f;
-  --paper:#eae8e0;
-  --muted:#a5a69e;
-  --line:#ffffff20;
-  --accent:#d9c7a3;
-  --pad:clamp(24px,6.2vw,112px);
-  --ease:cubic-bezier(.22,1,.36,1);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{
-  margin:0;
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  background:var(--bg);
-  color:var(--paper);
-  font:16px/1.72 Arial,Helvetica,sans-serif;
-  -webkit-font-smoothing:antialiased;
-}
-a{color:inherit;text-decoration:none}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
-a,button{-webkit-tap-highlight-color:transparent}
-.nav{
-  position:sticky;
-  top:0;
-  z-index:10;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-  min-height:76px;
-  padding:12px max(var(--pad),env(safe-area-inset-right)) 12px max(var(--pad),env(safe-area-inset-left));
-  background:rgba(16,17,15,.95);
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
-}
-.brand{font-size:13px;font-weight:700;letter-spacing:.19em;line-height:1.4;text-transform:uppercase}
-.navlinks{display:flex;align-items:center;gap:30px;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
-.navlinks a{padding:9px 0;color:var(--muted);border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
-.navlinks a:hover,.navlinks a[aria-current="page"]{color:var(--paper);border-color:var(--accent)}
-main{flex:1}
-.hero{
-  max-width:1200px;
-  margin:0 auto;
-  padding:clamp(28px,5vw,54px) var(--pad) 0;
-}
-.header-card{
-  margin:0;
-  border:1px solid var(--line);
-  background:#f5f5f3;
-  overflow:hidden;
-  box-shadow:0 18px 40px rgba(0,0,0,.18);
-  animation:arrive .85s var(--ease) both;
-}
-.header-card img{
-  display:block;
-  width:100%;
-  height:auto;
-}
-.intro{
-  max-width:1200px;
-  margin:0 auto;
-  padding:clamp(34px,4.8vw,60px) var(--pad) clamp(56px,8vw,100px);
-}
-.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 16px;animation:arrive .8s .08s var(--ease) both}
-.intro h1{
-  font:400 clamp(48px,8vw,96px)/1.02 Georgia,'Times New Roman',serif;
-  letter-spacing:-.055em;
-  margin:0 0 22px;
-  animation:arrive .8s .14s var(--ease) both;
-}
-.intro p{
-  max-width:760px;
-  font-size:clamp(16px,1.35vw,19px);
-  line-height:1.92;
-  color:#c6c7be;
-  margin:0;
-  animation:arrive .8s .22s var(--ease) both;
-}
-.intro p a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.intro p a:hover{color:var(--paper)}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;animation:arrive .8s .3s var(--ease) both}
-.action{
-  min-height:48px;
-  display:inline-flex;
-  align-items:center;
-  gap:11px;
-  border:1px solid var(--line);
-  padding:10px 19px;
-  font-size:12px;
-  letter-spacing:.04em;
-  transition:background .25s,color .25s,border-color .25s;
-}
-.action:hover{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-.action svg,.navlinks svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.action.primary{color:var(--accent);border-color:#d9c7a36b}.action.primary:hover{color:var(--bg)}
-footer{padding:22px var(--pad);border-top:1px solid var(--line);font-size:11px;color:var(--muted);letter-spacing:.03em}
-.footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-@keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media(max-width:700px){
-  .nav{min-height:64px;gap:12px}
-  .brand{font-size:11px;letter-spacing:.12em}
-  .navlinks{gap:15px;font-size:9px;letter-spacing:.08em}
-  .intro h1{margin-bottom:16px}
-  .intro p{line-height:1.84}
-  .action{padding:10px 15px}
-  .footer-inner{display:block}
-}
-@media(max-width:360px){.nav{flex-wrap:wrap;gap:3px}.navlinks{gap:18px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root{color-scheme:dark;--bg:#10110f;--paper:#eae8e0;--muted:#b8b9b0;--accent:#d9c7a3;--line:#ffffff24;--gutter:clamp(24px,6vw,88px);--serif:'Iowan Old Style','Baskerville','Georgia','Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--bg);color:var(--paper);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}img{display:block;max-width:100%}.wrap{width:min(100%,1260px);margin-inline:auto;padding-inline:var(--gutter)}
+.nav{position:sticky;top:0;z-index:10;background:#10110ff5;border-bottom:1px solid var(--line)}.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:78px}.brand{font-size:13px;font-weight:650;letter-spacing:.19em;text-transform:uppercase;line-height:1.4}.navlinks{display:flex;align-items:center;gap:32px;font-size:11px;letter-spacing:.13em;text-transform:uppercase}.navlinks a{display:inline-flex;align-items:center;gap:7px;padding:10px 0;color:var(--muted);border-bottom:1px solid transparent;transition:color .25s,border-color .25s}.navlinks a:hover,.navlinks a[aria-current=page]{color:var(--paper);border-color:var(--accent)}.navlinks svg{width:13px;height:13px}
+main{flex:1}.masthead{margin:0;padding-top:clamp(32px,5vw,64px)}.masthead img{width:100%;height:auto;background:#fff;border-radius:1px;animation:arrive .8s var(--ease) both}
+.profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,320px);grid-template-areas:'heading portrait' 'bio portrait';column-gap:clamp(40px,6vw,92px);row-gap:22px;align-items:start;padding-top:clamp(48px,6vw,84px);padding-bottom:clamp(70px,9vw,116px)}.heading{grid-area:heading;align-self:end;animation:arrive .8s .08s var(--ease) both}.eyebrow{display:flex;align-items:center;gap:12px;color:var(--accent);font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:550;margin:0 0 17px}.eyebrow:before{content:'';width:25px;height:1px;background:var(--accent)}h1{font:400 clamp(48px,6.1vw,84px)/1.04 var(--serif);letter-spacing:-.045em;margin:0}.bio{grid-area:bio;max-width:650px;animation:arrive .8s .16s var(--ease) both}.bio p{font-size:clamp(16px,1.25vw,18px);line-height:1.85;color:var(--muted);margin:0}.bio p+p{margin-top:17px}.bio p a{color:var(--accent);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.bio p a:hover{color:var(--paper)}
+.portrait{grid-area:portrait;align-self:center;justify-self:end;width:100%;max-width:320px;margin:0;animation:arrive .95s .12s var(--ease) both}.portrait img{width:100%;height:auto;aspect-ratio:1638/2048;object-fit:contain;border:1px solid var(--line);border-radius:2px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}.action{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);padding:10px 18px;border-radius:2px;font-size:13px;letter-spacing:.025em;transition:background .25s,color .25s,border-color .25s}.action.primary{color:var(--accent);border-color:#d9c7a36b}.action:hover{background:var(--accent);color:var(--bg);border-color:var(--accent)}svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.action svg{width:17px;height:17px;flex:none}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:11px;letter-spacing:.035em}.footer-inner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:20px}footer a:hover{color:var(--paper)}
+@keyframes arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:950px) and (min-width:721px){.profile{grid-template-columns:minmax(0,1fr) minmax(200px,260px);column-gap:35px}.action{padding-inline:14px}.actions{gap:9px}}
+@media(max-width:720px){.nav-inner{min-height:66px;gap:12px}.brand{font-size:11px;letter-spacing:.12em}.navlinks{font-size:10px;letter-spacing:.07em;gap:18px}.masthead{padding-top:28px}.profile{grid-template-columns:minmax(0,1fr);grid-template-areas:'heading' 'portrait' 'bio';gap:28px;padding-top:40px;padding-bottom:64px}.heading{align-self:start}.eyebrow{font-size:9px;margin-bottom:12px;letter-spacing:.13em}.portrait{justify-self:start;width:min(68%,270px)}.bio p{line-height:1.8}.actions{margin-top:27px;gap:10px}.action{padding:10px 15px}.footer-inner{min-height:64px}}
+@media(max-width:360px){.nav-inner{flex-wrap:wrap;gap:2px;padding-block:10px}.navlinks{gap:15px}.profile{gap:22px}.action{font-size:12px;padding-inline:12px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header class="nav">
-  <a class="brand" href="./" aria-label="Raymond Chen home">Raymond Chen</a>
-  <nav class="navlinks" aria-label="Main navigation">
-    <a href="./" aria-current="page">Home</a>
-    <a href="https://photography.raymond-chen.org/">Photography</a>
-  </nav>
-</header>
-<main>
-  <section class="hero" aria-label="Header image">
-    <figure class="header-card">
-      <img src="header.webp" alt="Johns Hopkins Whiting School of Engineering header with Raymond Chen, Biomedical Engineering" fetchpriority="high" decoding="async">
-    </figure>
-  </section>
-
-  <section class="intro" aria-labelledby="name">
-    <p class="kicker">Johns Hopkins University · Biomedical Engineering</p>
-    <h1 id="name">Raymond Chen</h1>
-    <p>Hello! My name is Raymond Chen, and I am an undergraduate student at the Johns Hopkins University studying <a href="https://www.bme.jhu.edu/" target="_blank" rel="noopener noreferrer"><strong>Biomedical Engineering</strong></a>! I am also a <a href="https://apply.jhu.edu/tuition-aid/types-of-financial-aid/need-based-scholarships/hodson-scholars/" target="_blank" rel="noopener noreferrer"><strong>Hodson Scholar</strong></a> as part of the class of 2030. I am passionate about solving challenges in the healthcare field by combining translational research with patient care. Outside of the classroom, I enjoy traveling and photography.</p>
-
-    <div class="actions" aria-label="Contact and external links">
-      <a class="action primary" href="mailto:rchen144@jh.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
-      <a class="action" href="https://www.linkedin.com/in/raymond-chen-226581300/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.5 10v7m4-7v7m0-4.5a2.5 2.5 0 0 1 5 0V17M7.5 7.5h.01"/></svg>LinkedIn</a>
-      <a class="action" href="https://photography.raymond-chen.org/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h4l2-3h4l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3"/></svg>Photography</a>
-    </div>
-  </section>
-</main>
-<footer>
-  <div class="footer-inner"><span>© <span id="year">2026</span> Raymond Chen</span><span>Personal website</span></div>
-</footer>
+<header class="nav"><div class="wrap nav-inner"><a class="brand" href="./" aria-label="Raymond Chen home">Raymond Chen</a><nav class="navlinks" aria-label="Main navigation"><a href="./" aria-current="page">Home</a><a href="https://photography.raymond-chen.org/">Photography <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></div></header>
+<main class="wrap">
+<figure class="masthead"><img src="header.webp" width="2048" height="409" alt="Johns Hopkins Whiting School of Engineering — Raymond Chen, Biomedical Engineering" fetchpriority="high"></figure>
+<section class="profile" aria-labelledby="name">
+<div class="heading"><p class="eyebrow">Johns Hopkins University · Class of 2030</p><h1 id="name">Raymond Chen</h1></div>
+<figure class="portrait"><img src="portrait.webp" width="1638" height="2048" alt="Portrait of Raymond Chen" decoding="async"></figure>
+<div class="bio"><p>Hello! My name is Raymond Chen, and I am an undergraduate student at the Johns Hopkins University studying <a href="https://www.bme.jhu.edu/" target="_blank" rel="noopener noreferrer">Biomedical Engineering</a>! I am also a <a href="https://apply.jhu.edu/tuition-aid/types-of-financial-aid/need-based-scholarships/hodson-scholars/" target="_blank" rel="noopener noreferrer">Hodson Scholar</a> as part of the class of 2030. I am passionate about solving challenges in the healthcare field by combining translational research with patient care.</p><p>Outside of the classroom, I enjoy traveling and photography.</p>
+<div class="actions" aria-label="Contact and portfolio links">
+<a class="action primary" href="mailto:rchen144@jh.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+<a class="action" href="https://www.linkedin.com/in/raymond-chen-226581300/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.5 10v7m4-7v7m0-4.5a2.5 2.5 0 0 1 5 0V17M7.5 7.5h.01"/></svg>LinkedIn</a>
+<a class="action" href="https://photography.raymond-chen.org/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h4l2-3h4l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3"/></svg>Photography</a>
+</div></div></section></main>
+<footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> Raymond Chen</span><span>Personal website</span></div></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-</body>
-</html>
+</body></html>
